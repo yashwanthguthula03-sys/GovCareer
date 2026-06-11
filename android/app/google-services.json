@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "418327320365",
+    "project_id": "career-fitness",
+    "storage_bucket": "career-fitness.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:418327320365:android:8a1614698417682876e5a4",
+        "android_client_info": {
+          "package_name": "com.example.careeros_mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA7Lqn4aq6HPP2XpxLsKdagTI3x04hecRg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

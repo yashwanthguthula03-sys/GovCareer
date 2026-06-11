@@ -1,0 +1,6 @@
+requests
+beautifulsoup4
+supabase
+google-generativeai
+PyMuPDF
+pydantic

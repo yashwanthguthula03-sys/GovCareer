@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>User Profile - GovJob Career</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-fixed": "#d6e3ff",
+                      "on-primary-fixed": "#001848",
+                      "error-container": "#ffdad6",
+                      "surface-container-highest": "#e1e2e4",
+                      "primary-fixed": "#dae2ff",
+                      "on-tertiary-fixed-variant": "#005235",
+                      "on-tertiary-fixed": "#002113",
+                      "tertiary-fixed-dim": "#71dba6",
+                      "inverse-on-surface": "#f0f1f3",
+                      "on-secondary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "on-primary-container": "#c4d2ff",
+                      "tertiary-fixed": "#8df7c1",
+                      "primary-container": "#0052cc",
+                      "on-primary": "#ffffff",
+                      "surface-container": "#edeef0",
+                      "on-secondary-container": "#51617e",
+                      "inverse-surface": "#2e3132",
+                      "surface-bright": "#f8f9fb",
+                      "primary-fixed-dim": "#b2c5ff",
+                      "primary": "#003d9b",
+                      "surface-dim": "#d9dadc",
+                      "outline-variant": "#c3c6d6",
+                      "on-tertiary-container": "#7de7b2",
+                      "tertiary-container": "#006844",
+                      "tertiary": "#004e32",
+                      "surface-variant": "#e1e2e4",
+                      "on-background": "#191c1e",
+                      "surface-container-low": "#f3f4f6",
+                      "on-secondary-fixed": "#091c35",
+                      "surface": "#f8f9fb",
+                      "secondary-container": "#cdddff",
+                      "on-secondary-fixed-variant": "#374763",
+                      "surface-tint": "#0c56d0",
+                      "secondary-fixed-dim": "#b7c7e8",
+                      "error": "#ba1a1a",
+                      "on-surface": "#191c1e",
+                      "inverse-primary": "#b2c5ff",
+                      "background": "#f8f9fb",
+                      "on-primary-fixed-variant": "#0040a2",
+                      "outline": "#737685",
+                      "surface-container-high": "#e7e8ea",
+                      "secondary": "#4f5f7b",
+                      "on-error-container": "#93000a",
+                      "on-tertiary": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "on-surface-variant": "#434654"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px",
+                      "2xl": "1rem",
+                      "3xl": "1.5rem"
+              },
+              "spacing": {
+                      "stack-lg": "32px",
+                      "gutter": "24px",
+                      "unit": "8px",
+                      "container-padding-desktop": "48px",
+                      "stack-sm": "8px",
+                      "stack-md": "16px",
+                      "container-padding-mobile": "16px"
+              },
+              "fontFamily": {
+                      "body-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "body-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Hanken Grotesk"
+                      ],
+                      "headline-sm": [
+                              "Hanken Grotesk"
+                      ],
+                      "headline-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Hanken Grotesk"
+                      ]
+              },
+              "fontSize": {
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-sm": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+            },
+          }
+        }
+    </script>
+<style>
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+        .pb-safe {
+            padding-bottom: env(safe-area-inset-bottom, 20px);
+        }
+        .pt-safe {
+            padding-top: env(safe-area-inset-top, 44px);
+        }
+        .material-symbols-outlined {
+          font-variation-settings:
+          'FILL' 0,
+          'wght' 400,
+          'GRAD' 0,
+          'opsz' 24
+        }
+        .material-symbols-outlined.fill {
+          font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Glassmorphism utilities */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 0.5px solid rgba(0, 0, 0, 0.1);
+        }
+        .dark .glass-nav {
+            background: rgba(25, 28, 30, 0.85);
+            border-top: 0.5px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-header {
+            background: rgba(248, 249, 251, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 0.5px solid rgba(0, 0, 0, 0.05);
+        }
+        .dark .glass-header {
+            background: rgba(25, 28, 30, 0.85);
+            border-bottom: 0.5px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        /* Fine lines */
+        .border-fine {
+            border-width: 0.5px;
+        }
+        
+        /* Smooth shadows */
+        .shadow-soft {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen font-body-md antialiased pb-28 md:pb-0">
+<!-- Top App Bar -->
+<header class="glass-header full-width top-0 z-50 sticky transition-all duration-300 pt-safe">
+<div class="flex justify-between items-center px-container-padding-mobile md:px-container-padding-desktop py-3 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<button class="md:hidden p-2 -ml-2 rounded-full hover:bg-surface-container-low transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<img alt="User portrait for profile settings" class="w-8 h-8 rounded-full object-cover border border-surface-container-highest cursor-pointer hover:opacity-80 transition-opacity hidden md:block" data-alt="A professional headshot of a young Indian man in his late 20s. He is wearing a crisp light blue button-down shirt, looking directly at the camera with a confident, approachable smile. The background is a soft, blurred modern office environment with natural light. The lighting on his face is bright and even, conveying a sense of competence and readiness for a government role." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCF_rVG4rIt3EU3Z07cUMUgR99t3duL_boM5jB-fTXztSO3ICUd9Afn7Fj3Pdh5swU5aqFPfbxeVv_TIllkpVxAXQNIusTzdY1WsUUFOXAZJNb-NsEhfwP6d5HO7-7uQIL2xY0YONNPmsL4WXYzsQoYSLS3DN8RO-IrruDCEyy3h9IA9Qk6lKmCXfPn80vH2FpveIRLzqabPzuvfQXoGrY0g0KMu3Fi07wxP7DT7YT_pt1ja-wHV17D5rXxv-FPHnqGgd9uxgL3tSyb"/>
+<span class="text-headline-sm font-headline-sm font-semibold text-primary dark:text-inverse-primary hidden md:block">GovJob Career</span>
+</div>
+<span class="text-headline-sm font-headline-sm font-semibold text-primary dark:text-inverse-primary md:hidden absolute left-1/2 -translate-x-1/2">GovJob Career</span>
+<div class="flex items-center gap-2">
+<button class="p-2 -mr-2 rounded-full hover:bg-surface-container-low transition-colors text-on-surface-variant relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border border-background"></span>
+</button>
+</div>
+</div>
+</header>
+<!-- Desktop Navigation Drawer (Hidden on Mobile) -->
+<aside class="hidden md:flex fixed inset-y-0 left-0 z-[60] flex-col py-6 w-80 rounded-r-2xl bg-surface dark:bg-surface-dim border-r border-fine border-outline-variant shadow-soft transform transition-transform -translate-x-full lg:translate-x-0 mt-[60px]">
+<div class="px-6 mb-8 flex items-center gap-4">
+<img alt="User Profile Picture" class="w-14 h-14 rounded-full object-cover" data-alt="A professional headshot of a young Indian man in his late 20s. He is wearing a crisp light blue button-down shirt, looking directly at the camera with a confident, approachable smile. The background is a soft, blurred modern office environment with natural light. The lighting on his face is bright and even, conveying a sense of competence and readiness for a government role." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjtEb8pYfFT8BofDQe007LJNxL0HJ_Fb8e5eZTeSL974Rvy2Ceq-uI9YSHDPte6Rd7P8eI1tiCEyZmoSrTjMNHtIu_Ow7_Gam9Z2UPNHC7Rl2AImnX8Hta0w-NIbKZnBy7vemcSZDLRukyBM80LAAWd1ZYgk2RaC3KEokr7_8OzqPQyKCLRwKuMtEszkBNYsYZ9cSBZI64eAIGQ3I5YqjMwWsBRUUMMSyFNo6pZWseY4Ctc8oKmoYaEsvua8-osUc0bWoqBDghnqVJ"/>
+<div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Aravind Kumar</h2>
+<p class="text-label-md font-label-md text-on-surface-variant">Railway Aspirant</p>
+<span class="inline-block mt-1 px-2 py-0.5 bg-tertiary-container/10 text-tertiary font-label-sm text-label-sm rounded-full">Premium Member</span>
+</div>
+</div>
+<nav class="flex-1 overflow-y-auto space-y-1 px-4">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high mx-2 rounded-xl transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">category</span>
+<span class="text-label-md font-label-md">Job Categories</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high mx-2 rounded-xl transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="text-label-md font-label-md">Exam Calendar</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high mx-2 rounded-xl transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="text-label-md font-label-md">Eligibility Tracker</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary-fixed dark:bg-on-secondary-fixed-variant text-on-secondary-fixed dark:text-primary-fixed rounded-xl mx-2 transition-colors duration-200 opacity-70" href="#">
+<span class="material-symbols-outlined fill">track_changes</span>
+<span class="text-label-md font-label-md font-bold">Application Status</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high mx-2 rounded-xl transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="text-label-md font-label-md">Help Center</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="w-full max-w-7xl mx-auto px-container-padding-mobile md:px-container-padding-desktop lg:pl-88 pt-6 pb-8">
+<!-- Profile Header Section (Architectural) -->
+<section class="flex flex-col items-center justify-center pt-2 pb-8 mb-4 animate-fade-in-up border-b border-fine border-surface-variant">
+<div class="relative mb-4">
+<div class="w-24 h-24 md:w-32 md:h-32 rounded-full p-1 bg-gradient-to-tr from-primary/20 to-primary/5">
+<img alt="Aravind Kumar Profile" class="w-full h-full rounded-full object-cover shadow-sm" data-alt="A larger, high-quality professional portrait of a young Indian man, Aravind Kumar. He is wearing a neat light blue shirt. The background is a very subtle, light grey gradient. The lighting is bright and clear, emphasizing a trustworthy and diligent personality suited for civil service applications." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAy5Q6EPvDDYbqXyOpOEJokto1nogoYShN491lwN3IZ-BPwHY78CJBU-vQgEw04sqlSwfMAmhfPhMSD3PuSqN_XH-Eii2h5XI5eprr_u0CcVohsgSBDk1pGIwPK0by1R8j2zn4QwBCxbZx1Uyd0vLhMHjUTasMGoqMOIX1KIW-yPy-Z2n5e-nP6Ecfvpf7KuaZ_b_E3un-hLkVvglQ_kvKxOasCnX6dIn2JHdvEtkOybgHDJ3PgaEy8sFoIoG4XRehfmLhEfapKjVhf"/>
+</div>
+<button class="absolute bottom-0 right-0 w-8 h-8 flex items-center justify-center bg-primary text-on-primary rounded-full shadow-md hover:bg-primary-container transition-colors border-2 border-background">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</button>
+</div>
+<div class="text-center w-full max-w-md">
+<h1 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg text-on-surface mb-1 font-bold">Aravind Kumar</h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant mb-4">B.Tech Computer Science • 24 Years Old</p>
+<div class="flex flex-wrap justify-center gap-2 mb-6">
+<span class="px-3 py-1.5 bg-surface-container-high text-on-surface-variant text-label-sm font-label-sm rounded-full flex items-center gap-1.5 border border-fine border-surface-variant">
+<span class="material-symbols-outlined text-[14px]">location_on</span> New Delhi, DL
+                    </span>
+<span class="px-3 py-1.5 bg-surface-container-high text-on-surface-variant text-label-sm font-label-sm rounded-full flex items-center gap-1.5 border border-fine border-surface-variant">
+<span class="material-symbols-outlined text-[14px]">school</span> General Category
+                    </span>
+</div>
+<div class="flex gap-3 justify-center w-full">
+<button class="flex-1 max-w-[160px] py-2.5 bg-primary text-on-primary font-label-md text-label-md rounded-xl shadow-sm hover:bg-primary-container transition-colors active:translate-y-px">
+                        Edit Profile
+                    </button>
+<button class="flex-1 max-w-[160px] py-2.5 border border-fine border-outline text-primary font-label-md text-label-md rounded-xl hover:bg-surface-container-lowest transition-colors">
+                        View Resume
+                    </button>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Main Content Area: Applications -->
+<div class="lg:col-span-2 space-y-6">
+<!-- My Applications Section -->
+<section>
+<div class="flex justify-between items-center mb-4 px-1">
+<h2 class="text-headline-sm font-headline-sm text-on-surface font-semibold">My Applications</h2>
+<button class="text-primary font-label-md text-label-md hover:underline">View All</button>
+</div>
+<div class="space-y-4">
+<!-- Application Card 1: Shortlisted -->
+<div class="bg-surface-container-lowest rounded-3xl p-5 shadow-soft border-fine border-surface-variant hover:border-outline-variant transition-colors group cursor-pointer">
+<div class="flex justify-between items-start mb-5">
+<div class="flex gap-4 items-center">
+<div class="w-12 h-12 rounded-2xl bg-surface-container-low flex items-center justify-center shrink-0 border border-fine border-surface-variant">
+<img alt="Railway Logo" class="w-7 h-7 object-contain" data-alt="A stylized, modern flat-design icon representing Indian Railways. It features a simplified blue train front on a light blue background. The style is clean, corporate, and minimalist, suitable for a government portal logo placeholder." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDh1co_Rx8sNB91n0btHOa_s90eA5PMgokmSxKdsXaxrlUnxeZf1YjzwZQoeCvAC6XPxQc6ycGxvdl3V2t-olZK0rgEYAporI0t_65i1JDlOPNwZDdRdrYHq5lv1Xb2P44dzJiKZJTotxHe9mhkwQhuSyvKo5hBh3Et6an8Xmh9E9ECcK1qKCCvVpTYmPhZ3FMX6zMctayjNaAqMCpD2tq-3s8a2Ccn9Rjyhx_L6U1MRpbtl_9h6BZ-LP0lEAMCQ2RLu2nng5-fdNuL"/>
+</div>
+<div>
+<h3 class="text-body-lg font-headline-sm text-on-surface font-semibold group-hover:text-primary transition-colors">Junior Engineer (IT)</h3>
+<p class="text-label-md font-label-md text-on-surface-variant">Railway Recruitment Board (RRB)</p>
+</div>
+</div>
+<span class="px-3 py-1 bg-tertiary/10 text-tertiary font-label-sm text-label-sm rounded-full flex items-center gap-1 border border-fine border-tertiary/20">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Shortlisted
+                                </span>
+</div>
+<div class="grid grid-cols-2 gap-y-4 gap-x-2 py-4 border-t border-fine border-surface-variant mb-4">
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-0.5">Applied On</p>
+<p class="text-label-md font-label-md text-on-surface">12 Oct, 2023</p>
+</div>
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-0.5">Registration No.</p>
+<p class="text-label-md font-label-md text-on-surface">RRB-2023-8921</p>
+</div>
+<div class="col-span-2 bg-surface-container-low p-3 rounded-xl border border-fine border-surface-variant">
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-0.5">Next Step</p>
+<p class="text-label-md font-label-md text-on-surface font-semibold">Document Verification (25 Nov)</p>
+</div>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary text-xs border-2 border-surface-container-lowest z-30">1</div>
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary text-xs border-2 border-surface-container-lowest z-20">2</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant text-xs border-2 border-surface-container-lowest z-10">3</div>
+</div>
+<button class="text-primary font-label-md text-label-md flex items-center gap-1 hover:bg-primary/5 px-3 py-1.5 rounded-lg transition-colors">
+                                    Download Admit Card <span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+</div>
+</div>
+<!-- Application Card 2: Under Review -->
+<div class="bg-surface-container-lowest rounded-3xl p-5 shadow-soft border-fine border-surface-variant hover:border-outline-variant transition-colors group cursor-pointer">
+<div class="flex justify-between items-start mb-5">
+<div class="flex gap-4 items-center">
+<div class="w-12 h-12 rounded-2xl bg-surface-container-low flex items-center justify-center shrink-0 border border-fine border-surface-variant">
+<span class="material-symbols-outlined text-secondary text-2xl">account_balance</span>
+</div>
+<div>
+<h3 class="text-body-lg font-headline-sm text-on-surface font-semibold group-hover:text-primary transition-colors">Probationary Officer (PO)</h3>
+<p class="text-label-md font-label-md text-on-surface-variant">State Bank of India (SBI)</p>
+</div>
+</div>
+<span class="px-3 py-1 bg-secondary/10 text-primary-container font-label-sm text-label-sm rounded-full flex items-center gap-1 border border-fine border-secondary/20">
+<span class="material-symbols-outlined text-[14px]">pending</span> Under Review
+                                </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 py-4 border-t border-fine border-surface-variant mb-4">
+<div class="md:col-span-1">
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-0.5">Applied On</p>
+<p class="text-label-md font-label-md text-on-surface">28 Oct, 2023</p>
+</div>
+<div class="md:col-span-2">
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-0.5">Status Note</p>
+<p class="text-label-md font-label-md text-on-surface">Application received successfully. Awaiting preliminary exam dates.</p>
+</div>
+</div>
+<div class="flex justify-end items-center">
+<button class="text-secondary font-label-md text-label-md flex items-center gap-1 hover:bg-surface-container px-3 py-1.5 rounded-lg transition-colors">
+                                    View Application <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Exam Calendar Snippet -->
+<section>
+<div class="flex justify-between items-center mb-4 px-1">
+<h2 class="text-headline-sm font-headline-sm text-on-surface font-semibold">Upcoming Exams</h2>
+</div>
+<div class="bg-surface-container-lowest rounded-3xl p-5 shadow-soft border-fine border-surface-variant overflow-hidden relative">
+<div class="absolute right-0 top-0 w-32 h-32 bg-primary/5 rounded-bl-full -z-10"></div>
+<ul class="space-y-4">
+<li class="flex gap-4 items-center">
+<div class="flex flex-col items-center justify-center w-14 h-14 rounded-2xl bg-primary text-on-primary shadow-sm">
+<span class="text-label-sm font-label-sm uppercase opacity-90">Nov</span>
+<span class="text-headline-sm font-headline-sm font-bold">25</span>
+</div>
+<div class="flex-1">
+<h4 class="text-body-md font-headline-sm text-on-surface font-semibold">RRB JE Document Verification</h4>
+<p class="text-label-sm font-label-sm text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span> 10:00 AM • Regional Office, Delhi
+                                    </p>
+</div>
+</li>
+<li class="flex gap-4 items-center pt-4 border-t border-fine border-surface-variant">
+<div class="flex flex-col items-center justify-center w-14 h-14 rounded-2xl bg-surface-container-high text-on-surface border border-fine border-surface-variant">
+<span class="text-label-sm font-label-sm uppercase text-on-surface-variant">Dec</span>
+<span class="text-headline-sm font-headline-sm font-bold">12</span>
+</div>
+<div class="flex-1">
+<h4 class="text-body-md font-headline-sm text-on-surface font-semibold">SSC CGL Tier-1 Exam</h4>
+<p class="text-label-sm font-label-sm text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[14px]">info</span> Admit cards release on Dec 1
+                                    </p>
+</div>
+</li>
+</ul>
+</div>
+</section><section class="animate-fade-in-up">
+<div class="flex justify-between items-center mb-4 px-1">
+<div class="flex items-center gap-2">
+<h2 class="text-headline-sm font-headline-sm text-on-surface font-semibold">Smart Eligibility</h2>
+<span class="px-2 py-0.5 bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wider rounded-md border border-primary/20">Premium</span>
+</div>
+<button class="text-primary font-label-md text-label-md hover:underline">Detailed Analysis</button>
+</div>
+<div class="bg-surface-container-lowest rounded-3xl p-6 shadow-soft border-fine border-surface-variant relative overflow-hidden">
+<!-- Background Decorative Rings -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 border-fine border-primary/5 rounded-full"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 border-fine border-primary/10 rounded-full"></div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center relative z-10">
+<!-- Central Visualization: Nested Rings -->
+<div class="relative flex justify-center items-center h-64">
+<!-- Outer Ring: Qualification (95%) -->
+<svg class="absolute w-56 h-56 -rotate-90">
+<circle class="text-surface-container-high" cx="112" cy="112" fill="none" r="100" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-primary" cx="112" cy="112" fill="none" r="100" stroke="currentColor" stroke-dasharray="628" stroke-dashoffset="31" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<!-- Middle Ring: Age (85%) -->
+<svg class="absolute w-44 h-44 -rotate-90">
+<circle class="text-surface-container-high" cx="88" cy="88" fill="none" r="76" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-tertiary" cx="88" cy="88" fill="none" r="76" stroke="currentColor" stroke-dasharray="477" stroke-dashoffset="71" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<!-- Inner Ring: Experience (100%) -->
+<svg class="absolute w-32 h-32 -rotate-90">
+<circle class="text-surface-container-high" cx="64" cy="64" fill="none" r="52" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-secondary" cx="64" cy="64" fill="none" r="52" stroke="currentColor" stroke-dasharray="326" stroke-dashoffset="0" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<!-- Center Score -->
+<div class="text-center">
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-widest">Match</p>
+<h3 class="text-4xl font-bold text-on-surface">92<span class="text-lg">%</span></h3>
+</div>
+</div>
+<!-- Legend & Insights -->
+<div class="space-y-5">
+<div class="space-y-3">
+<div class="flex items-start gap-3">
+<div class="w-3 h-3 rounded-full bg-primary mt-1.5"></div>
+<div>
+<div class="flex justify-between items-center w-full">
+<h4 class="text-label-md font-semibold text-on-surface">Qualification</h4>
+<span class="text-label-sm text-on-surface-variant">Matched</span>
+</div>
+<p class="text-label-sm text-on-surface-variant">B.Tech CS aligns with 95% of technical roles.</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-3 h-3 rounded-full bg-tertiary mt-1.5"></div>
+<div>
+<div class="flex justify-between items-center w-full">
+<h4 class="text-label-md font-semibold text-on-surface">Age Window</h4>
+<span class="text-error font-bold text-[10px] uppercase">Action Required</span>
+</div>
+<p class="text-label-sm text-on-surface-variant">4 years remaining for General Category UPSC/PSC.</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-3 h-3 rounded-full bg-secondary mt-1.5"></div>
+<div>
+<div class="flex justify-between items-center w-full">
+<h4 class="text-label-md font-semibold text-on-surface">State Eligibility</h4>
+<span class="text-label-sm text-on-surface-variant">Verified</span>
+</div>
+<p class="text-label-sm text-on-surface-variant">Domicile (Delhi) active for local reservations.</p>
+</div>
+</div>
+</div>
+<!-- Actionable Gap Indicator -->
+<div class="p-3 bg-error-container/30 rounded-2xl border-fine border-error/10 flex items-center gap-3">
+<span class="material-symbols-outlined text-error text-xl">warning</span>
+<p class="text-label-sm text-on-error-container font-medium">
+            Missing <span class="font-bold">GATE Score</span> for PSU direct recruitment eligibility.
+          </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Sidebar Area: Saved Jobs & Profile Tools -->
+<div class="space-y-6">
+<!-- Saved Jobs Bento Card -->
+<section class="bg-surface-container-lowest rounded-3xl p-5 shadow-soft border-fine border-surface-variant">
+<div class="flex justify-between items-center mb-5">
+<h2 class="text-body-lg font-headline-sm text-on-surface flex items-center gap-2 font-semibold">
+<span class="material-symbols-outlined text-primary">bookmark</span> Saved Jobs
+                        </h2>
+<span class="bg-surface-container-high text-on-surface-variant px-2.5 py-0.5 rounded-md text-label-sm font-label-sm">3</span>
+</div>
+<div class="space-y-4">
+<a class="block group" href="#">
+<h4 class="text-body-md font-body-md text-on-surface font-semibold group-hover:text-primary transition-colors line-clamp-1">Assistant Section Officer</h4>
+<p class="text-label-sm font-label-sm text-on-surface-variant mt-0.5">Staff Selection Commission (SSC)</p>
+<div class="flex items-center gap-2 mt-2">
+<span class="text-error font-label-sm text-label-sm flex items-center gap-1" style="color: rgb(36, 138, 61); font-weight: 600;">
+<span class="material-symbols-outlined text-[14px]">timer</span> Closes in 2 days
+                                </span>
+</div>
+</a>
+<div class="h-px w-full bg-surface-variant"></div>
+<a class="block group" href="#">
+<h4 class="text-body-md font-body-md text-on-surface font-semibold group-hover:text-primary transition-colors line-clamp-1">Scientist 'B'</h4>
+<p class="text-label-sm font-label-sm text-on-surface-variant mt-0.5">NIC / MeitY</p>
+<div class="flex items-center gap-2 mt-2">
+<span class="text-on-surface-variant font-label-sm text-label-sm" style="color: rgb(36, 138, 61); font-weight: 600;">Last date: 15 Dec</span>
+</div>
+</a>
+</div>
+<button class="w-full mt-6 py-2.5 border border-fine border-outline-variant text-on-surface-variant rounded-xl hover:bg-surface-container-low transition-colors font-label-md text-label-md">
+                        Browse More Jobs
+                    </button>
+</section>
+<!-- Document Locker -->
+<section class="bg-surface-container-lowest rounded-3xl p-5 shadow-soft border-fine border-surface-variant">
+<h2 class="text-body-lg font-headline-sm text-on-surface flex items-center gap-2 mb-3 font-semibold">
+<span class="material-symbols-outlined text-secondary">folder_open</span> DigiLocker Sync
+                    </h2>
+<p class="text-label-md font-body-md text-on-surface-variant mb-5">Your core documents are synced and ready for instant application filling.</p>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1.5 bg-primary/5 text-primary rounded-xl text-label-sm font-label-sm flex items-center gap-1.5 border border-fine border-primary/10">
+<span class="material-symbols-outlined text-[14px]">verified</span> Aadhaar
+                        </span>
+<span class="px-3 py-1.5 bg-primary/5 text-primary rounded-xl text-label-sm font-label-sm flex items-center gap-1.5 border border-fine border-primary/10">
+<span class="material-symbols-outlined text-[14px]">verified</span> Class 10 Marksheet
+                        </span>
+<span class="px-3 py-1.5 bg-primary/5 text-primary rounded-xl text-label-sm font-label-sm flex items-center gap-1.5 border border-fine border-primary/10">
+<span class="material-symbols-outlined text-[14px]">verified</span> B.Tech Degree
+                        </span>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Bottom Nav Bar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pt-2 pb-safe glass-nav md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all w-16 h-14" href="#">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="text-[10px] font-medium tracking-wide">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all w-16 h-14" href="#">
+<span class="material-symbols-outlined mb-1">work</span>
+<span class="text-[10px] font-medium tracking-wide">Listings</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all w-16 h-14" href="#">
+<span class="material-symbols-outlined mb-1">bookmark</span>
+<span class="text-[10px] font-medium tracking-wide">Saved</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary font-bold w-16 h-14 relative" href="#">
+<div class="absolute -top-2 w-8 h-1 bg-primary rounded-full"></div>
+<span class="material-symbols-outlined fill mb-1">account_circle</span>
+<span class="text-[10px] font-medium tracking-wide">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple JS for atmospheric effects or minor interactions if needed
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.group');
+            cards.forEach(card => {
+                card.addEventListener('mousedown', () => {
+                    card.style.transform = 'scale(0.98)';
+                });
+                card.addEventListener('mouseup', () => {
+                    card.style.transform = 'scale(1)';
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'scale(1)';
+                });
+            });
+        });
+    </script>
+</body></html>

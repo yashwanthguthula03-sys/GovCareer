@@ -1,0 +1,277 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>GovCareer - Job Listings</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config injected from system prompt -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#f1edec",
+                        "tertiary-fixed": "#e2e2e3",
+                        "tertiary": "#000000",
+                        "secondary-fixed-dim": "#b6c4ff",
+                        "secondary-fixed": "#dce1ff",
+                        "inverse-primary": "#c9c6c5",
+                        "error": "#ba1a1a",
+                        "secondary-container": "#8fa7fe",
+                        "secondary": "#4059aa",
+                        "surface-dim": "#ddd9d8",
+                        "primary-fixed-dim": "#c9c6c5",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "on-background": "#1c1b1b",
+                        "surface-container-low": "#f7f3f2",
+                        "surface-variant": "#e5e2e1",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#f4f0ef",
+                        "on-secondary-fixed": "#00164e",
+                        "primary": "#000000",
+                        "on-tertiary-container": "#838485",
+                        "on-surface-variant": "#444748",
+                        "surface-tint": "#5f5e5e",
+                        "error-container": "#ffdad6",
+                        "surface": "#fdf8f8",
+                        "on-secondary-container": "#1d3989",
+                        "on-primary-container": "#858383",
+                        "inverse-surface": "#313030",
+                        "primary-fixed": "#e5e2e1",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#1c1b1b",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#1a1c1d",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#264191",
+                        "on-primary-fixed": "#1c1b1b",
+                        "on-tertiary-fixed-variant": "#454748",
+                        "surface-bright": "#fdf8f8",
+                        "on-surface": "#1c1b1b",
+                        "background": "#fdf8f8",
+                        "outline-variant": "#c4c7c7",
+                        "on-primary-fixed-variant": "#474646",
+                        "outline": "#747878",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#ebe7e6",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-container": "#1a1c1d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-page": "1.25rem",
+                        "stack-md": "1.5rem",
+                        "stack-lg": "2.5rem",
+                        "stack-sm": "0.5rem",
+                        "gutter-card": "1rem"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-caps": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Hide scrollbar for clean horizontal scrolls */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-lg antialiased pb-24 md:pb-0">
+<!-- TopAppBar from JSON -->
+<header class="bg-surface/80 backdrop-blur-md dark:bg-background/80 docked full-width top-0 z-40 flat no shadows flex justify-between items-center w-full px-margin-page h-16 max-w-7xl mx-auto sticky">
+<!-- Leading -->
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full overflow-hidden shadow-sm border border-outline-variant/30 hover:opacity-80 transition-opacity">
+<img alt="Profile of user" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDE32NXMZWlhC-0NzLekK5vrWq2lp2T8dTtCT9UoQgn6t6qaxnfCFNPub7vStHAfGfcJWVt9zXr3-5TDYIA0KoUA_lBTmg_JNeU28QAmPJLbTv9rQ4PcENjARnIqedUp2XedmkXFc32lDj10zXTeP8UMn3yrtTzXQDa72pAv_K5OJdXO1iCuKPoyPzPVMLq9bAGjCbwAp5osAW3j1kkYSL1KSOo2D_bBCl7SMIzJz3-kGbH2xH7f_P75Hg3_OS86SHmPDbi5KeZxO5l">
+</div>
+<div class="flex flex-col">
+<span class="text-[11px] font-medium tracking-wide text-on-surface-variant uppercase">Welcome</span>
+<span class="text-[15px] font-semibold tracking-tight text-primary">Richie Jimenez</span>
+</div>
+</div>
+<!-- Headline / Brand -->
+<h1 class="absolute left-1/2 -translate-x-1/2 text-[17px] font-semibold tracking-tight text-primary dark:text-on-background hidden md:block">GovCareer</h1>
+<!-- Trailing -->
+<button aria-label="Notifications" class="w-9 h-9 rounded-full flex items-center justify-center text-primary dark:text-on-background hover:opacity-80 transition-opacity hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+</button>
+</header>
+<main class="max-w-7xl mx-auto px-margin-page mt-4 flex flex-col gap-stack-lg md:flex-row md:items-start md:gap-8">
+<!-- Left Side Navigation (Desktop Only) -->
+<aside class="hidden md:flex flex-col w-64 sticky top-24 gap-2">
+<div class="text-[11px] font-medium tracking-wide uppercase text-on-surface-variant mb-2 px-4">Navigation</div>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-surface-container-low dark:hover:bg-surface-variant transition-colors text-on-surface-variant dark:text-on-tertiary-container" href="#">
+<span class="material-symbols-outlined text-[20px]">home</span>
+<span class="text-[15px] font-medium">Home</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-surface-container-low dark:hover:bg-surface-variant transition-colors text-primary dark:text-on-primary-container font-semibold bg-surface-container-high/30" href="#">
+<span class="material-symbols-outlined icon-fill text-[20px]">campaign</span>
+<span class="text-[15px] font-medium">Updates</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-surface-container-low dark:hover:bg-surface-variant transition-colors text-on-surface-variant dark:text-on-tertiary-container" href="#">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+<span class="text-[15px] font-medium">Saved</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-surface-container-low dark:hover:bg-surface-variant transition-colors text-on-surface-variant dark:text-on-tertiary-container" href="#">
+<span class="material-symbols-outlined text-[20px]">person</span>
+<span class="text-[15px] font-medium">Profile</span>
+</a>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col gap-6 w-full max-w-2xl mx-auto md:mx-0">
+<!-- Header & Search -->
+<section class="flex flex-col gap-4">
+<h2 class="text-[28px] md:text-[34px] font-bold tracking-tight text-primary">Job Updates</h2>
+<!-- Search Bar -->
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant/80 text-[20px]">search</span>
+<input class="w-full bg-surface-container-high/40 text-on-surface border-[0.5px] border-outline-variant/30 rounded-[12px] py-2.5 pl-10 pr-4 focus:ring-1 focus:ring-primary/20 focus:border-primary/30 focus:outline-none placeholder:text-on-surface-variant/70 shadow-[0_1px_2px_rgba(0,0,0,0.02)] text-[16px] transition-all" placeholder="Search opportunities..." type="text">
+</div>
+<!-- Filter Chips -->
+<div class="flex overflow-x-auto no-scrollbar gap-2.5 mt-1 pb-1"><button class="whitespace-nowrap px-4 py-1.5 rounded-full bg-primary text-on-primary text-[14px] font-medium shadow-sm transition-transform active:scale-95">All</button><div class="w-[1px] h-5 bg-outline-variant/30 my-auto mx-0.5"></div><button class="whitespace-nowrap px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-primary border-[0.5px] border-outline-variant/40 text-[14px] font-medium hover:bg-surface-container-lowest/80 shadow-[0_1px_2px_rgba(0,0,0,0.02)] transition-colors flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">location_on</span>Select State</button><div class="w-[1px] h-5 bg-outline-variant/30 my-auto mx-0.5"></div><button class="whitespace-nowrap px-4 py-1.5 rounded-full bg-surface-container-lowest text-on-surface border-[0.5px] border-outline-variant/40 text-[14px] font-medium hover:bg-surface-container-lowest/80 shadow-[0_1px_2px_rgba(0,0,0,0.02)] transition-colors">10th Pass</button><button class="whitespace-nowrap px-4 py-1.5 rounded-full bg-surface-container-lowest text-on-surface border-[0.5px] border-outline-variant/40 text-[14px] font-medium hover:bg-surface-container-lowest/80 shadow-[0_1px_2px_rgba(0,0,0,0.02)] transition-colors">12th Pass</button><button class="whitespace-nowrap px-4 py-1.5 rounded-full bg-surface-container-lowest text-on-surface border-[0.5px] border-outline-variant/40 text-[14px] font-medium hover:bg-surface-container-lowest/80 shadow-[0_1px_2px_rgba(0,0,0,0.02)] transition-colors">Graduate</button><button class="whitespace-nowrap px-4 py-1.5 rounded-full bg-surface-container-lowest text-on-surface border-[0.5px] border-outline-variant/40 text-[14px] font-medium hover:bg-surface-container-lowest/80 shadow-[0_1px_2px_rgba(0,0,0,0.02)] transition-colors">Banking</button><button class="whitespace-nowrap px-4 py-1.5 rounded-full bg-surface-container-lowest text-on-surface border-[0.5px] border-outline-variant/40 text-[14px] font-medium hover:bg-surface-container-lowest/80 shadow-[0_1px_2px_rgba(0,0,0,0.02)] transition-colors">Railways</button><button class="whitespace-nowrap px-4 py-1.5 rounded-full bg-surface-container-lowest text-on-surface border-[0.5px] border-outline-variant/40 text-[14px] font-medium hover:bg-surface-container-lowest/80 shadow-[0_1px_2px_rgba(0,0,0,0.02)] transition-colors">Defense</button></div>
+</section>
+<!-- Job Notification Cards (Architectural Style) -->
+<section class="flex flex-col gap-4">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest border-[0.5px] border-outline-variant/40 rounded-[20px] p-5 flex flex-col gap-3 relative shadow-[0_2px_8px_-2px_rgba(0,0,0,0.04)] hover:shadow-[0_4px_12px_-2px_rgba(0,0,0,0.06)] hover:-translate-y-0.5 transition-all duration-300">
+<div class="flex justify-between items-start">
+<h3 class="text-[19px] font-semibold tracking-tight text-primary leading-tight">Senior Analyst</h3>
+<span class="bg-surface-container-high/40 border-[0.5px] border-outline-variant/20 text-primary text-[10px] uppercase font-bold tracking-wider px-2 py-1 rounded-md">New</span>
+</div>
+<p class="text-[14px] text-on-surface-variant font-medium">State Bank of India <span class="mx-1 text-outline-variant">•</span> Maharashtra</p>
+<div class="flex gap-2">
+<span class="bg-surface-container-low text-on-surface-variant text-[12px] font-medium px-2.5 py-1 rounded-md border-[0.5px] border-outline-variant/20">MBA / PGDM</span>
+</div>
+<div class="flex justify-between items-end mt-1 pt-4 border-t-[0.5px] border-outline-variant/20">
+<p class="text-[20px] font-bold tracking-tight text-primary">₹12,00,000 <span class="text-[14px] font-medium text-on-surface-variant">/ yr</span></p>
+<span class="text-[13px] font-semibold text-[#248a3d] flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span> 5 days left</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest border-[0.5px] border-outline-variant/40 rounded-[20px] p-5 flex flex-col gap-3 relative shadow-[0_2px_8px_-2px_rgba(0,0,0,0.04)] hover:shadow-[0_4px_12px_-2px_rgba(0,0,0,0.06)] hover:-translate-y-0.5 transition-all duration-300">
+<div class="flex justify-between items-start">
+<h3 class="text-[19px] font-semibold tracking-tight text-primary leading-tight">Loco Pilot (Grade A)</h3>
+<span class="bg-primary/5 border-[0.5px] border-primary/10 text-primary text-[10px] uppercase font-bold tracking-wider px-2 py-1 rounded-md flex items-center gap-1"><span class="material-symbols-outlined text-[12px] icon-fill">trending_up</span>Trending</span></div>
+<p class="text-[14px] text-on-surface-variant font-medium">Indian Railways <span class="mx-1 text-outline-variant">•</span> Northern Zone</p>
+<div class="flex gap-2">
+<span class="bg-surface-container-low text-on-surface-variant text-[12px] font-medium px-2.5 py-1 rounded-md border-[0.5px] border-outline-variant/20">ITI / Diploma</span>
+</div>
+<div class="flex justify-between items-end mt-1 pt-4 border-t-[0.5px] border-outline-variant/20">
+<p class="text-[20px] font-bold tracking-tight text-primary">₹8,50,000 <span class="text-[14px] font-medium text-on-surface-variant">/ yr</span></p>
+<span class="text-[13px] font-semibold text-[#248a3d] flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span> 12 days left</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest border-[0.5px] border-outline-variant/40 rounded-[20px] p-5 flex flex-col gap-3 relative shadow-[0_2px_8px_-2px_rgba(0,0,0,0.04)] hover:shadow-[0_4px_12px_-2px_rgba(0,0,0,0.06)] hover:-translate-y-0.5 transition-all duration-300">
+<div class="flex justify-between items-start">
+<h3 class="text-[19px] font-semibold tracking-tight text-primary leading-tight">Defense Research Engineer</h3>
+<div class="flex gap-1.5">
+<span class="bg-surface-container-high/40 border-[0.5px] border-outline-variant/20 text-primary text-[10px] uppercase font-bold tracking-wider px-2 py-1 rounded-md">Urgent</span>
+<span class="bg-primary/5 border-[0.5px] border-primary/10 text-primary text-[10px] uppercase font-bold tracking-wider px-2 py-1 rounded-md flex items-center gap-1"><span class="material-symbols-outlined text-[12px] icon-fill">trending_up</span>Trending</span>
+</div>
+</div>
+<p class="text-[14px] text-on-surface-variant font-medium">DRDO <span class="mx-1 text-outline-variant">•</span> Karnataka</p>
+<div class="flex gap-2">
+<span class="bg-surface-container-low text-on-surface-variant text-[12px] font-medium px-2.5 py-1 rounded-md border-[0.5px] border-outline-variant/20">B.Tech / M.Tech</span>
+</div>
+<div class="flex justify-between items-end mt-1 pt-4 border-t-[0.5px] border-outline-variant/20">
+<p class="text-[20px] font-bold tracking-tight text-primary">₹15,00,000 <span class="text-[14px] font-medium text-on-surface-variant">/ yr</span></p>
+<span class="text-[13px] font-semibold text-[#248a3d] flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span> Closes Tomorrow</span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-low/50 border-[0.5px] border-outline-variant/30 rounded-[20px] p-5 flex flex-col gap-3 relative transition-colors duration-300 opacity-75">
+<div class="flex justify-between items-start">
+<h3 class="text-[19px] font-semibold tracking-tight text-on-surface/60 leading-tight">Tax Assistant</h3>
+</div>
+<p class="text-[14px] text-on-surface-variant/70 font-medium">SSC CGL <span class="mx-1 text-outline-variant/50">•</span> All India</p>
+<div class="flex gap-2">
+<span class="bg-surface-container-highest/50 text-on-surface-variant/70 text-[12px] font-medium px-2.5 py-1 rounded-md border-[0.5px] border-outline-variant/20">Graduate Degree</span>
+</div>
+<div class="flex justify-between items-end mt-1 pt-4 border-t-[0.5px] border-outline-variant/20">
+<p class="text-[20px] font-semibold tracking-tight text-on-surface/50">₹6,00,000 <span class="text-[14px] font-medium text-on-surface-variant/50">/ yr</span></p>
+<span class="text-[13px] text-error/70 font-medium uppercase tracking-wider text-[11px]">Closed</span>
+</div>
+</div>
+</section>
+<!-- Footer Disclaimer -->
+<footer class="mt-8 border-t-[0.5px] border-outline-variant/30 pt-8 pb-12 md:pb-6 flex flex-col gap-5 text-center md:text-left">
+<p class="text-[13px] text-on-surface-variant/80 font-medium leading-relaxed max-w-2xl mx-auto md:mx-0">Notice: GovCareer is an independent news aggregator. Information is curated from publicly available sources, including newspapers and official announcements. We are not a government entity, nor are we affiliated with any government organization. This app provides news and discovery services only.</p>
+<div class="flex flex-wrap justify-center md:justify-start gap-6 text-[12px] font-semibold tracking-wide text-on-surface-variant uppercase">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">Contact Support</a>
+</div>
+<p class="text-[11px] font-medium text-outline-variant/80 mt-2">© 2024 GovCareer Technologies. All rights reserved.</p>
+</footer>
+</div>
+</main>
+<!-- BottomNavBar from JSON (Mobile Only) - Refined iOS Glassmorphic -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center bg-surface/70 backdrop-blur-xl border-t-[0.5px] border-outline-variant/30 h-[88px] pb-safe px-2 shadow-[0_-4px_24px_rgba(0,0,0,0.02)]"><a class="flex flex-col items-center justify-center flex-1 h-full text-on-surface-variant/60 hover:opacity-70 transition-opacity" href="#">
+<span class="material-symbols-outlined text-[26px] mb-1" style="font-variation-settings: 'wght' 300, 'opsz' 24;">home</span>
+<span class="text-[10px] font-semibold tracking-wide uppercase">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center flex-1 h-full text-primary hover:opacity-70 transition-opacity" href="#">
+<span class="material-symbols-outlined text-[26px] mb-1" style="font-variation-settings: 'FILL' 1, 'wght' 500, 'opsz' 24;">campaign</span>
+<span class="text-[10px] font-bold tracking-wide uppercase">Updates</span>
+</a>
+<a class="flex flex-col items-center justify-center flex-1 h-full text-on-surface-variant/60 hover:opacity-70 transition-opacity" href="#">
+<span class="material-symbols-outlined text-[26px] mb-1" style="font-variation-settings: 'wght' 300, 'opsz' 24;">bookmark</span>
+<span class="text-[10px] font-semibold tracking-wide uppercase">Saved</span>
+</a>
+<a class="flex flex-col items-center justify-center flex-1 h-full text-on-surface-variant/60 hover:opacity-70 transition-opacity" href="#">
+<span class="material-symbols-outlined text-[26px] mb-1" style="font-variation-settings: 'wght' 300, 'opsz' 24;">person</span>
+<span class="text-[10px] font-semibold tracking-wide uppercase">Profile</span>
+</a></nav>
+<!-- Support for safe area inset on mobile devices -->
+<style>
+        .pb-safe { padding-bottom: calc(env(safe-area-inset-bottom) + 0.5rem); }
+    </style>
+
+
+</body></html>
