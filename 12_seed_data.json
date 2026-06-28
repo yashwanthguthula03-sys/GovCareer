@@ -1,0 +1,47 @@
+[
+  {
+    "title": "APPSC Group 1 Services 2026",
+    "organization": "Andhra Pradesh Public Service Commission",
+    "state": "Andhra Pradesh",
+    "status": "PUBLISHED",
+    "vacancies": 81,
+    "min_age": 18,
+    "max_age": 42,
+    "qualification": ["Bachelor's Degree", "B.Tech"],
+    "salary_min": 61960,
+    "salary_max": 151370,
+    "last_date": "2026-07-21",
+    "notification_number": "12/2026",
+    "age_rule_set": "STATE_STANDARD"
+  },
+  {
+    "title": "Combined Graduate Level Examination (CGL) 2026",
+    "organization": "Staff Selection Commission",
+    "state": "Central",
+    "status": "PUBLISHED",
+    "vacancies": 17727,
+    "min_age": 18,
+    "max_age": 32,
+    "qualification": ["Bachelor's Degree", "B.Tech"],
+    "salary_min": 25500,
+    "salary_max": 151100,
+    "last_date": "2026-09-22",
+    "notification_number": "HQ-PPI03/11/2026-PP_1",
+    "age_rule_set": "SSC_STANDARD"
+  },
+  {
+    "title": "TSPSC Group 2 Services",
+    "organization": "Telangana State Public Service Commission",
+    "state": "Telangana",
+    "status": "PUBLISHED",
+    "vacancies": 783,
+    "min_age": 18,
+    "max_age": 44,
+    "qualification": ["Bachelor's Degree", "B.Tech"],
+    "salary_min": 38890,
+    "salary_max": 112510,
+    "last_date": "2026-08-15",
+    "notification_number": "28/2026",
+    "age_rule_set": "STATE_STANDARD"
+  }
+]
