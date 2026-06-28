@@ -14,12 +14,13 @@ on:
   push:
     branches: [main]
     paths:
-      - 'govcareer_web/**'   # Only trigger when web files actually change
+      - 'govcareer_web/**'
+      - '.github/workflows/deploy.yml'
   workflow_dispatch:          # Allow manual trigger from GitHub UI
 
 # Required permissions for Pages deployment
 permissions:
-  contents: read
+  contents: write
   pages:    write
   id-token: write
 
@@ -42,23 +43,25 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # ── 2. Setup Node.js ─────────────────────────────────────────────────
-      - name: Setup Node.js 20
+      # ── 2. Setup Node.js 22 (20 is deprecated on Actions runners) ────────
+      - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
+          cache:         'npm'
+          cache-dependency-path: govcareer_web/package-lock.json
 
       # ── 3. Install build dependencies ────────────────────────────────────
       - name: Install build dependencies
         working-directory: govcareer_web
-        run: npm install
+        run: npm ci
 
       # ── 4. Run build script (minify + mangle → dist/) ────────────────────
       - name: Build production assets
         working-directory: govcareer_web
         run: npm run build
 
-      # ── 5. Print dist/ contents for audit trail in CI logs ───────────────
+      # ── 5. Audit dist/ for CI log trail ──────────────────────────────────
       - name: Audit dist/ output
         working-directory: govcareer_web
         run: |
@@ -67,9 +70,13 @@ jobs:
           echo "── Size summary ────────────────────────────"
           du -sh dist/
 
-      # ── 6. Configure GitHub Pages ────────────────────────────────────────
+      # ── 6. Configure & enable GitHub Pages ───────────────────────────────
+      #       enablement: true  →  auto-enables Pages via API if not already on
+      #       This eliminates the "Get Pages site failed / Not Found" error
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       # ── 7. Upload ONLY dist/ as the Pages artifact ───────────────────────
       - name: Upload dist/ to Pages
@@ -84,5 +91,4 @@ jobs:
 
       # ── 9. Print live URL ─────────────────────────────────────────────────
       - name: Print deployment URL
-        run: |
-          echo "🚀 Deployed to: ${{ steps.deployment.outputs.page_url }}"
+        run: echo "🚀 Live at ${{ steps.deployment.outputs.page_url }}"
