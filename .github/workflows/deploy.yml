@@ -1,11 +1,12 @@
 # ─── GovCareer — GitHub Actions Deploy Pipeline ──────────────────────────────
 #
-# Trigger:  Push to `main` branch
-# Pipeline: Install deps → Build (minify/mangle) → Deploy dist/ to GitHub Pages
+# Strategy: peaceiris/actions-gh-pages
+#   Pushes dist/ to a `gh-pages` branch directly.
+#   No Pages API calls — no permission errors.
 #
-# Required repo settings:
-#   Settings → Pages → Source: "GitHub Actions"
-#   Settings → Actions → General → Workflow permissions: "Read and write"
+# One-time manual step (do this once in GitHub UI):
+#   Settings → Pages → Source: "Deploy from a branch"
+#   Branch: gh-pages  |  Folder: / (root)  → Save
 # ─────────────────────────────────────────────────────────────────────────────
 
 name: Build & Deploy GovCareer to GitHub Pages
@@ -16,17 +17,13 @@ on:
     paths:
       - 'govcareer_web/**'
       - '.github/workflows/deploy.yml'
-  workflow_dispatch:          # Allow manual trigger from GitHub UI
+  workflow_dispatch:
 
-# Required permissions for Pages deployment
 permissions:
-  contents: write
-  pages:    write
-  id-token: write
+  contents: write   # needed to push to gh-pages branch
 
-# Prevent concurrent deployments — cancel in-progress if a new push arrives
 concurrency:
-  group:              'pages'
+  group:              'gh-pages'
   cancel-in-progress: true
 
 jobs:
@@ -34,61 +31,46 @@ jobs:
     name: Build & Deploy
     runs-on: ubuntu-latest
 
-    environment:
-      name: github-pages
-      url:  ${{ steps.deployment.outputs.page_url }}
-
     steps:
       # ── 1. Checkout ──────────────────────────────────────────────────────
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # ── 2. Setup Node.js 22 (20 is deprecated on Actions runners) ────────
+      # ── 2. Setup Node.js 22 ──────────────────────────────────────────────
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache:         'npm'
+          cache: 'npm'
           cache-dependency-path: govcareer_web/package-lock.json
 
-      # ── 3. Install build dependencies ────────────────────────────────────
-      - name: Install build dependencies
+      # ── 3. Install dependencies ───────────────────────────────────────────
+      - name: Install dependencies
         working-directory: govcareer_web
         run: npm ci
 
-      # ── 4. Run build script (minify + mangle → dist/) ────────────────────
+      # ── 4. Build (minify + mangle → dist/) ───────────────────────────────
       - name: Build production assets
         working-directory: govcareer_web
         run: npm run build
 
-      # ── 5. Audit dist/ for CI log trail ──────────────────────────────────
+      # ── 5. Audit dist/ ────────────────────────────────────────────────────
       - name: Audit dist/ output
         working-directory: govcareer_web
         run: |
           echo "── dist/ contents ──────────────────────────"
           ls -lh dist/
-          echo "── Size summary ────────────────────────────"
+          echo "── Total size ──────────────────────────────"
           du -sh dist/
 
-      # ── 6. Configure & enable GitHub Pages ───────────────────────────────
-      #       enablement: true  →  auto-enables Pages via API if not already on
-      #       This eliminates the "Get Pages site failed / Not Found" error
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
-
-      # ── 7. Upload ONLY dist/ as the Pages artifact ───────────────────────
-      - name: Upload dist/ to Pages
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: govcareer_web/dist   # ← Only the minified output, never raw src
-
-      # ── 8. Deploy to GitHub Pages ─────────────────────────────────────────
+      # ── 6. Deploy dist/ → gh-pages branch ────────────────────────────────
+      #   peaceiris handles branch creation, force-push, and .nojekyll
+      #   No Pages API permission required — just a git push.
       - name: Deploy to GitHub Pages
-        id:   deployment
-        uses: actions/deploy-pages@v4
-
-      # ── 9. Print live URL ─────────────────────────────────────────────────
-      - name: Print deployment URL
-        run: echo "🚀 Live at ${{ steps.deployment.outputs.page_url }}"
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token:   ${{ secrets.GITHUB_TOKEN }}
+          publish_dir:    ./govcareer_web/dist
+          publish_branch: gh-pages
+          commit_message: "deploy: ${{ github.event.head_commit.message }}"
+          force_orphan:   true
