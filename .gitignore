@@ -46,3 +46,10 @@ app.*.map.json
 
 # Secrets
 .env
+
+sentry.properties
+
+# GovCareer build
+govcareer_web/node_modules/
+govcareer_web/dist/
+govcareer_web/package-lock.json

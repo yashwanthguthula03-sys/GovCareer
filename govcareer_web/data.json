@@ -1,0 +1,157 @@
+[
+  {
+    "id": 1,
+    "title": "UPSC Civil Services Examination 2026",
+    "organization": "Union Public Service Commission",
+    "department": "UPSC",
+    "state": "All India",
+    "status": "Open",
+    "vacancies": 1056,
+    "salary": "₹56,100 – ₹2,50,000",
+    "deadline": "2026-08-15",
+    "examDate": "2027-05-24",
+    "officialLink": "https://upsc.gov.in",
+    "accentColor": "#1a3a5c",
+    "eligibility_criteria": [
+      "Age: 21–32 years (relaxation applicable)",
+      "Qualification: Bachelor's Degree in any discipline",
+      "Nationality: Indian Citizen",
+      "Attempts: 6 (General), 9 (OBC), Unlimited (SC/ST)"
+    ]
+  },
+  {
+    "id": 2,
+    "title": "SSC Combined Graduate Level (CGL) 2026",
+    "organization": "Staff Selection Commission",
+    "department": "SSC",
+    "state": "All India",
+    "status": "Open",
+    "vacancies": 17727,
+    "salary": "₹25,500 – ₹1,51,100",
+    "deadline": "2026-09-22",
+    "examDate": "2026-11-10",
+    "officialLink": "https://ssc.nic.in",
+    "accentColor": "#2d6a4f",
+    "eligibility_criteria": [
+      "Age: 18–32 years (post-wise variation)",
+      "Qualification: Bachelor's Degree from recognized university",
+      "Nationality: Indian Citizen"
+    ]
+  },
+  {
+    "id": 3,
+    "title": "IBPS Clerk CRP XIV 2026",
+    "organization": "Institute of Banking Personnel Selection",
+    "department": "IBPS",
+    "state": "All India",
+    "status": "Expected",
+    "vacancies": 6128,
+    "salary": "₹17,900 – ₹47,920",
+    "deadline": "2026-10-10",
+    "examDate": "2026-12-06",
+    "officialLink": "https://ibps.in",
+    "accentColor": "#7b2d8b",
+    "eligibility_criteria": [
+      "Age: 20–28 years",
+      "Qualification: Bachelor's Degree with min 50% marks",
+      "Computer Literacy: Certificate/Course mandatory",
+      "Local Language Proficiency required"
+    ]
+  },
+  {
+    "id": 4,
+    "title": "APPSC Group 1 Services 2026",
+    "organization": "Andhra Pradesh Public Service Commission",
+    "department": "State PSC",
+    "state": "Andhra Pradesh",
+    "status": "Open",
+    "vacancies": 81,
+    "salary": "₹61,960 – ₹1,51,370",
+    "deadline": "2026-07-21",
+    "examDate": "2026-10-12",
+    "officialLink": "https://psc.ap.gov.in",
+    "accentColor": "#c05621",
+    "eligibility_criteria": [
+      "Age: 18–42 years",
+      "Qualification: Bachelor's Degree or equivalent",
+      "Domicile: Andhra Pradesh resident"
+    ]
+  },
+  {
+    "id": 5,
+    "title": "TSPSC Group 2 Services 2026",
+    "organization": "Telangana State Public Service Commission",
+    "department": "State PSC",
+    "state": "Telangana",
+    "status": "Open",
+    "vacancies": 783,
+    "salary": "₹38,890 – ₹1,12,510",
+    "deadline": "2026-08-15",
+    "examDate": "2026-11-02",
+    "officialLink": "https://tspsc.gov.in",
+    "accentColor": "#0077b6",
+    "eligibility_criteria": [
+      "Age: 18–44 years",
+      "Qualification: Bachelor's Degree from recognized university",
+      "Domicile: Telangana State Local Candidate"
+    ]
+  },
+  {
+    "id": 6,
+    "title": "RRB NTPC Graduate Level 2026",
+    "organization": "Railway Recruitment Boards",
+    "department": "Railways",
+    "state": "All India",
+    "status": "Expected",
+    "vacancies": 11558,
+    "salary": "₹19,900 – ₹63,200",
+    "deadline": "2026-11-30",
+    "examDate": "2027-02-15",
+    "officialLink": "https://indianrailways.gov.in",
+    "accentColor": "#9b2226",
+    "eligibility_criteria": [
+      "Age: 18–36 years (post-wise)",
+      "Qualification: Bachelor's Degree",
+      "Nationality: Indian Citizen or eligible candidates"
+    ]
+  },
+  {
+    "id": 7,
+    "title": "SBI PO Probationary Officer 2026",
+    "organization": "State Bank of India",
+    "department": "Banking",
+    "state": "All India",
+    "status": "Closing Soon",
+    "vacancies": 600,
+    "salary": "₹41,960 – ₹63,840",
+    "deadline": "2026-07-05",
+    "examDate": "2026-08-10",
+    "officialLink": "https://sbi.co.in/careers",
+    "accentColor": "#1b4332",
+    "eligibility_criteria": [
+      "Age: 21–30 years",
+      "Qualification: Bachelor's Degree in any discipline",
+      "CGPA: Minimum 60% (55% for SC/ST/PWD)"
+    ]
+  },
+  {
+    "id": 8,
+    "title": "KPSC KAS Officers 2026",
+    "organization": "Karnataka Public Service Commission",
+    "department": "State PSC",
+    "state": "Karnataka",
+    "status": "Open",
+    "vacancies": 145,
+    "salary": "₹48,500 – ₹1,25,000",
+    "deadline": "2026-09-01",
+    "examDate": "2027-01-18",
+    "officialLink": "https://kpsc.kar.nic.in",
+    "accentColor": "#6d4c41",
+    "eligibility_criteria": [
+      "Age: 21–35 years (relaxation per category)",
+      "Qualification: Bachelor's Degree",
+      "Domicile: Karnataka resident preferred",
+      "Kannada Language: Mandatory"
+    ]
+  }
+]

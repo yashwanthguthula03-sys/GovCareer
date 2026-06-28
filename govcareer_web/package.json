@@ -1,0 +1,19 @@
+{
+  "name": "govcareer-web",
+  "version": "1.0.0",
+  "description": "GovCareer — Government Job Notification Tracker",
+  "private": true,
+  "scripts": {
+    "build": "node build.js",
+    "build:watch": "node --watch build.js"
+  },
+  "devDependencies": {
+    "terser": "^5.38.2",
+    "clean-css": "^5.3.3",
+    "html-minifier-terser": "^7.2.0",
+    "fs-extra": "^11.2.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
