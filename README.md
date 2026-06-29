@@ -3,7 +3,7 @@
 **GovCareer** is a secure, responsive government job search platform built for Indian exam aspirants. 
 
 ### 🚀 Live Demo
-[Insert Your GitHub Pages Link Here]
+[https://yashwanthguthula03-sys.github.io/GovCareer/]
 
 ### 🛠 Phase 1 Architecture (Current)
 This repository currently hosts the Phase 1 Web MVP, completed during a rapid 3-day development sprint.
